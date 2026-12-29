@@ -22,3 +22,20 @@ public:
     }
 };
 //own written code, can still optimise
+
+
+//The 1D dp approach, crazy logic man
+class Solution {
+public:
+    int uniquePaths(int m, int n) {
+        vector<int> R (n,1) ;
+        for(int i=0;i<m-1;i++){
+            for(int j=n-2 ;j>=0;j--){
+                R[j] = R[j] + R[j+1] ;
+            }
+        }
+        return R[0] ;
+    }
+};
+
+//
